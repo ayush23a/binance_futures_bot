@@ -18,12 +18,8 @@ def get_binance_client() -> Client:
         raise ValueError("BINANCE_API_KEY and BINANCE_API_SECRET must be set in .env")
 
     try:
-        # Initialize client with testnet=True
         client = Client(api_key, api_secret, testnet=True)
-        
-        # Override URL to https://testnet.binancefuture.com
         client.FUTURES_URL = 'https://testnet.binancefuture.com'
-        
         logger.info("Binance Client initialized successfully for Testnet.")
         return client
     except Exception as e:

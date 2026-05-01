@@ -10,11 +10,11 @@ def setup_logger():
 
     log_file = os.path.join(log_dir, "app.log")
     
-    # Configure the logger
+    # logger config
     logger = logging.getLogger("trading_bot")
     logger.setLevel(logging.INFO)
 
-    # Avoid adding handlers multiple times if logger is already configured
+    # logger handlers
     if not logger.handlers:
         
         file_handler = RotatingFileHandler(log_file, maxBytes=5*1024*1024, backupCount=5)

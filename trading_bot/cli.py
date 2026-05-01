@@ -21,7 +21,7 @@ def print_response(response):
     print(f"Status:        {response.get('status')}")
     print(f"Executed Qty:  {response.get('executedQty')}")
     avg_price = response.get('avgPrice', 'N/A')
-    # If avgPrice isn't in response, we'll try to extract price or leave it empty depending on order
+    
     if avg_price == '0.00000' and response.get('price') != '0':
          avg_price = response.get('price') # limit order price requested
     print(f"Avg Price:     {avg_price}")
@@ -36,23 +36,18 @@ def main():
     parser.add_argument("--price", type=float, help="Price (required for LIMIT orders)")
 
     args = parser.parse_args()
-
-    # Convert symbol to uppercase for consistency
     args.symbol = args.symbol.upper()
     args.side = args.side.upper()
     args.type = args.type.upper()
 
     try:
-        # 1. Validate Input
         validate_order_input(args.symbol, args.side, args.type, args.quantity, args.price)
-        
-        # Print Summary
         print_summary(args)
 
-        # 2. Initialize Client
+        # Initialize Client
         client = get_binance_client()
 
-        # 3. Place Order
+        # Place Order
         print("Sending order to Binance Futures Testnet...")
         response = place_order(
             client=client,
@@ -63,7 +58,6 @@ def main():
             price=args.price
         )
 
-        # 4. Output Response
         print_response(response)
         print("Success: Order placed successfully.")
 
