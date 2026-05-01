@@ -1,0 +1,24 @@
+2026-05-01 15:35:07,298 - INFO - trading_bot - Binance Client initialized successfully for Testnet.
+2026-05-01 15:35:07,299 - INFO - trading_bot - Preparing to place MARKET BUY order for 0.001 BTCUSDT
+2026-05-01 15:35:07,786 - INFO - trading_bot - Order placed successfully: Order ID 13096132475
+2026-05-01 15:44:09,987 - INFO - trading_bot - Binance Client initialized successfully for Testnet.
+2026-05-01 15:44:09,988 - INFO - trading_bot - Preparing to place MARKET BUY order for 0.001 BTCUSDT
+2026-05-01 15:44:10,484 - INFO - trading_bot - Order placed successfully: Order ID 13096158257
+2026-05-01 15:44:29,454 - INFO - trading_bot - Binance Client initialized successfully for Testnet.
+2026-05-01 15:44:29,454 - INFO - trading_bot - Preparing to place MARKET BUY order for 0.001 BTCUSDT
+2026-05-01 15:44:29,672 - INFO - trading_bot - Order placed successfully: Order ID 13096159259
+2026-05-01 15:44:48,384 - INFO - trading_bot - Binance Client initialized successfully for Testnet.
+2026-05-01 15:44:48,385 - INFO - trading_bot - Preparing to place LIMIT SELL order for 0.001 BTCUSDT
+2026-05-01 15:44:48,889 - INFO - trading_bot - Order placed successfully: Order ID 13096160053
+2026-05-01 19:27:33,174 - INFO - trading_bot - Binance Client initialized successfully for Testnet.
+2026-05-01 19:27:33,175 - INFO - trading_bot - Preparing to place STOP_MARKET SELL order for 0.001 BTCUSDT
+2026-05-01 19:27:33,677 - ERROR - trading_bot - Binance API Exception: 400 - Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-05-01 19:30:39,151 - INFO - trading_bot - Binance Client initialized successfully for Testnet.
+2026-05-01 19:30:39,151 - INFO - trading_bot - Preparing to place STOP_MARKET SELL order for 0.003 BTCUSDT
+2026-05-01 19:30:39,379 - INFO - trading_bot - Order placed successfully: Order ID None
+2026-05-01 19:31:19,366 - INFO - trading_bot - Binance Client initialized successfully for Testnet.
+2026-05-01 19:31:19,367 - INFO - trading_bot - Preparing to place STOP_MARKET SELL order for 0.003 BTCUSDT
+2026-05-01 19:31:19,877 - INFO - trading_bot - Order placed successfully: Order ID 1000000063062147
+2026-05-01 19:35:51,092 - INFO - trading_bot - Binance Client initialized successfully for Testnet.
+2026-05-01 19:35:51,092 - INFO - trading_bot - Preparing to place LIMIT SELL order for 0.003 BTCUSDT
+2026-05-01 19:35:51,282 - INFO - trading_bot - Order placed successfully: Order ID 13096677135

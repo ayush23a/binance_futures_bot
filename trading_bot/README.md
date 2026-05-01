@@ -42,9 +42,10 @@ The entry point for the application is `cli.py`. You can run it with the followi
 
 - `--symbol`: Trading symbol (e.g., BTCUSDT)
 - `--side`: BUY or SELL
-- `--type`: MARKET or LIMIT
+- `--type`: MARKET, LIMIT, or STOP_MARKET
 - `--quantity`: Quantity to trade (e.g., 0.001)
 - `--price`: Price for LIMIT orders (required if type is LIMIT)
+- `--stop-price`: Stop price for STOP_MARKET orders (required if type is STOP_MARKET)
 
 ### Example 1: Market Order
 Place a Market order to BUY 0.001 BTCUSDT:
@@ -56,6 +57,12 @@ python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001
 Place a Limit order to SELL 0.001 BTCUSDT at 100000 USDT:
 ```bash
 python cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.001 --price 100000
+```
+
+### Example 3: Stop Market Order
+Place a Stop Market order to SELL 0.001 BTCUSDT if the price drops to 90000 USDT:
+```bash
+python cli.py --symbol BTCUSDT --side SELL --type STOP_MARKET --quantity 0.001 --stop-price 90000
 ```
 
 ## Logs

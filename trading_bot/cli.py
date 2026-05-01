@@ -13,13 +13,17 @@ def print_summary(args):
     print(f"Quantity: {args.quantity}")
     if args.type == 'LIMIT':
         print(f"Price:    {args.price}")
+    if args.type == 'STOP_MARKET':
+        print(f"Stop Px:  {args.stop_price}")
     print("-----------------------------\n")
 
 def print_response(response):
     print("--- ORDER RESPONSE ---")
-    print(f"Order ID:      {response.get('orderId')}")
-    print(f"Status:        {response.get('status')}")
-    print(f"Executed Qty:  {response.get('executedQty')}")
+    order_id = response.get('orderId') or response.get('algoId')
+    status = response.get('status') or response.get('algoStatus') or 'NEW'
+    print(f"Order ID:      {order_id}")
+    print(f"Status:        {status}")
+    print(f"Executed Qty:  {response.get('executedQty', '0.0')}")
     avg_price = response.get('avgPrice', 'N/A')
     
     if avg_price == '0.00000' and response.get('price') != '0':
@@ -31,9 +35,10 @@ def main():
     parser = argparse.ArgumentParser(description="Binance Futures Testnet Trading Bot")
     parser.add_argument("--symbol", type=str, required=True, help="Trading symbol (e.g., BTCUSDT)")
     parser.add_argument("--side", type=str, required=True, choices=["BUY", "SELL"], help="Order side: BUY or SELL")
-    parser.add_argument("--type", type=str, required=True, choices=["MARKET", "LIMIT"], help="Order type: MARKET or LIMIT")
+    parser.add_argument("--type", type=str, required=True, choices=["MARKET", "LIMIT", "STOP_MARKET"], help="Order type: MARKET, LIMIT, or STOP_MARKET")
     parser.add_argument("--quantity", type=float, required=True, help="Quantity to trade")
     parser.add_argument("--price", type=float, help="Price (required for LIMIT orders)")
+    parser.add_argument("--stop-price", type=float, help="Stop Price (required for STOP_MARKET orders)")
 
     args = parser.parse_args()
     args.symbol = args.symbol.upper()
@@ -41,7 +46,7 @@ def main():
     args.type = args.type.upper()
 
     try:
-        validate_order_input(args.symbol, args.side, args.type, args.quantity, args.price)
+        validate_order_input(args.symbol, args.side, args.type, args.quantity, args.price, args.stop_price)
         print_summary(args)
 
         # Initialize Client
@@ -55,7 +60,8 @@ def main():
             side=args.side,
             order_type=args.type,
             quantity=args.quantity,
-            price=args.price
+            price=args.price,
+            stop_price=args.stop_price
         )
 
         print_response(response)
